@@ -1,0 +1,1045 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4ECE39DE304DA1AF00B8B0A0 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECE39DD304DA1AF00B8B0A0 /* AppDelegate.swift */; };
+		4ECE39E0304DA1AF00B8B0A0 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECE39DF304DA1AF00B8B0A0 /* SceneDelegate.swift */; };
+		4ECE39E3304DA1AF00B8B0A0 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4ECE39E1304DA1AF00B8B0A0 /* LaunchScreen.storyboard */; };
+		4ECE39E6304DA1AF00B8B0A0 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4ECE39E4304DA1AF00B8B0A0 /* Main.storyboard */; };
+		4ECE39EF304DA1AF00B8B0A0 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECE39EE304DA1AF00B8B0A0 /* AppDelegate.swift */; };
+		4ECE39F2304DA1AF00B8B0A0 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4ECE39F0304DA1AF00B8B0A0 /* Main.storyboard */; };
+		4ECE39F9304DA1AF00B8B0A0 /* BetterWApp Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4ECE39F8304DA1AF00B8B0A0 /* BetterWApp Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4ECE3A03304DA1AF00B8B0A0 /* BetterWApp Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4ECE3A02304DA1AF00B8B0A0 /* BetterWApp Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4ECE3A08304DA1AF00B8B0A0 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 4ECE39CD304DA1AE00B8B0A0 /* Main.html */; };
+		4ECE3A09304DA1AF00B8B0A0 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 4ECE39CD304DA1AE00B8B0A0 /* Main.html */; };
+		4ECE3A0A304DA1AF00B8B0A0 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 4ECE39CF304DA1AE00B8B0A0 /* Icon.png */; };
+		4ECE3A0B304DA1AF00B8B0A0 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 4ECE39CF304DA1AE00B8B0A0 /* Icon.png */; };
+		4ECE3A0C304DA1AF00B8B0A0 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 4ECE39D0304DA1AE00B8B0A0 /* Style.css */; };
+		4ECE3A0D304DA1AF00B8B0A0 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 4ECE39D0304DA1AE00B8B0A0 /* Style.css */; };
+		4ECE3A0E304DA1AF00B8B0A0 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 4ECE39D1304DA1AE00B8B0A0 /* Script.js */; };
+		4ECE3A0F304DA1AF00B8B0A0 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 4ECE39D1304DA1AE00B8B0A0 /* Script.js */; };
+		4ECE3A10304DA1AF00B8B0A0 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECE39D2304DA1AE00B8B0A0 /* ViewController.swift */; };
+		4ECE3A11304DA1AF00B8B0A0 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECE39D2304DA1AE00B8B0A0 /* ViewController.swift */; };
+		4ECE3A12304DA1AF00B8B0A0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4ECE39D3304DA1AF00B8B0A0 /* Assets.xcassets */; };
+		4ECE3A13304DA1AF00B8B0A0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4ECE39D3304DA1AF00B8B0A0 /* Assets.xcassets */; };
+		4ECE3A14304DA1AF00B8B0A0 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECE39D5304DA1AF00B8B0A0 /* SafariWebExtensionHandler.swift */; };
+		4ECE3A15304DA1AF00B8B0A0 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECE39D5304DA1AF00B8B0A0 /* SafariWebExtensionHandler.swift */; };
+		BFA100000000000000000001 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000001 /* content.js */; };
+		BFA200000000000000000001 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000001 /* content.js */; };
+		BFA100000000000000000002 /* receipt-bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000002 /* receipt-bridge.js */; };
+		BFA200000000000000000002 /* receipt-bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000002 /* receipt-bridge.js */; };
+		BFA100000000000000000003 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000003 /* popup.js */; };
+		BFA200000000000000000003 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000003 /* popup.js */; };
+		BFA100000000000000000004 /* settings-page.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000004 /* settings-page.js */; };
+		BFA200000000000000000004 /* settings-page.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000004 /* settings-page.js */; };
+		BFA100000000000000000006 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000006 /* manifest.json */; };
+		BFA200000000000000000006 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000006 /* manifest.json */; };
+		BFA100000000000000000008 /* styles.css in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000008 /* styles.css */; };
+		BFA200000000000000000008 /* styles.css in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000008 /* styles.css */; };
+		BFA100000000000000000009 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000009 /* popup.html */; };
+		BFA200000000000000000009 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000009 /* popup.html */; };
+		BFA10000000000000000000A /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = BFA00000000000000000000A /* popup.css */; };
+		BFA20000000000000000000A /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = BFA00000000000000000000A /* popup.css */; };
+		BFA10000000000000000000B /* settings.html in Resources */ = {isa = PBXBuildFile; fileRef = BFA00000000000000000000B /* settings.html */; };
+		BFA20000000000000000000B /* settings.html in Resources */ = {isa = PBXBuildFile; fileRef = BFA00000000000000000000B /* settings.html */; };
+		BFA10000000000000000000C /* settings-page.css in Resources */ = {isa = PBXBuildFile; fileRef = BFA00000000000000000000C /* settings-page.css */; };
+		BFA20000000000000000000C /* settings-page.css in Resources */ = {isa = PBXBuildFile; fileRef = BFA00000000000000000000C /* settings-page.css */; };
+		BFA10000000000000000000D /* icon-16.png in Resources */ = {isa = PBXBuildFile; fileRef = BFA00000000000000000000D /* icon-16.png */; };
+		BFA20000000000000000000D /* icon-16.png in Resources */ = {isa = PBXBuildFile; fileRef = BFA00000000000000000000D /* icon-16.png */; };
+		BFA10000000000000000000E /* icon-32.png in Resources */ = {isa = PBXBuildFile; fileRef = BFA00000000000000000000E /* icon-32.png */; };
+		BFA20000000000000000000E /* icon-32.png in Resources */ = {isa = PBXBuildFile; fileRef = BFA00000000000000000000E /* icon-32.png */; };
+		BFA10000000000000000000F /* icon-48.png in Resources */ = {isa = PBXBuildFile; fileRef = BFA00000000000000000000F /* icon-48.png */; };
+		BFA20000000000000000000F /* icon-48.png in Resources */ = {isa = PBXBuildFile; fileRef = BFA00000000000000000000F /* icon-48.png */; };
+		BFA100000000000000000010 /* icon-128.png in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000010 /* icon-128.png */; };
+		BFA200000000000000000010 /* icon-128.png in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000010 /* icon-128.png */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4ECE39FA304DA1AF00B8B0A0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4ECE39C7304DA1AD00B8B0A0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4ECE39F7304DA1AF00B8B0A0;
+			remoteInfo = "BetterWApp Extension (iOS)";
+		};
+		4ECE3A04304DA1AF00B8B0A0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4ECE39C7304DA1AD00B8B0A0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4ECE3A01304DA1AF00B8B0A0;
+			remoteInfo = "BetterWApp Extension (macOS)";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4ECE3A1B304DA1AF00B8B0A0 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4ECE39F9304DA1AF00B8B0A0 /* BetterWApp Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4ECE3A22304DA1AF00B8B0A0 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4ECE3A03304DA1AF00B8B0A0 /* BetterWApp Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		4ECE39CE304DA1AE00B8B0A0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		4ECE39CF304DA1AE00B8B0A0 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		4ECE39D0304DA1AE00B8B0A0 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		4ECE39D1304DA1AE00B8B0A0 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		4ECE39D2304DA1AE00B8B0A0 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		4ECE39D3304DA1AF00B8B0A0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4ECE39D5304DA1AF00B8B0A0 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		4ECE39DA304DA1AF00B8B0A0 /* BetterWApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BetterWApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4ECE39DD304DA1AF00B8B0A0 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		4ECE39DF304DA1AF00B8B0A0 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		4ECE39E2304DA1AF00B8B0A0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		4ECE39E5304DA1AF00B8B0A0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		4ECE39E7304DA1AF00B8B0A0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4ECE39EC304DA1AF00B8B0A0 /* BetterWApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BetterWApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4ECE39EE304DA1AF00B8B0A0 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		4ECE39F1304DA1AF00B8B0A0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		4ECE39F3304DA1AF00B8B0A0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4ECE39F8304DA1AF00B8B0A0 /* BetterWApp Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "BetterWApp Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		4ECE39FD304DA1AF00B8B0A0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4ECE3A02304DA1AF00B8B0A0 /* BetterWApp Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "BetterWApp Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		4ECE3A07304DA1AF00B8B0A0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BFA000000000000000000001 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = text; path = "content.js"; sourceTree = "<group>"; };
+		BFA000000000000000000002 /* receipt-bridge.js */ = {isa = PBXFileReference; lastKnownFileType = text; path = "receipt-bridge.js"; sourceTree = "<group>"; };
+		BFA000000000000000000003 /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = text; path = "popup.js"; sourceTree = "<group>"; };
+		BFA000000000000000000004 /* settings-page.js */ = {isa = PBXFileReference; lastKnownFileType = text; path = "settings-page.js"; sourceTree = "<group>"; };
+		BFA000000000000000000006 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text; path = "manifest.json"; sourceTree = "<group>"; };
+		BFA000000000000000000008 /* styles.css */ = {isa = PBXFileReference; lastKnownFileType = text; path = "styles.css"; sourceTree = "<group>"; };
+		BFA000000000000000000009 /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text; path = "popup.html"; sourceTree = "<group>"; };
+		BFA00000000000000000000A /* popup.css */ = {isa = PBXFileReference; lastKnownFileType = text; path = "popup.css"; sourceTree = "<group>"; };
+		BFA00000000000000000000B /* settings.html */ = {isa = PBXFileReference; lastKnownFileType = text; path = "settings.html"; sourceTree = "<group>"; };
+		BFA00000000000000000000C /* settings-page.css */ = {isa = PBXFileReference; lastKnownFileType = text; path = "settings-page.css"; sourceTree = "<group>"; };
+		BFA00000000000000000000D /* icon-16.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-16.png"; sourceTree = "<group>"; };
+		BFA00000000000000000000E /* icon-32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-32.png"; sourceTree = "<group>"; };
+		BFA00000000000000000000F /* icon-48.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-48.png"; sourceTree = "<group>"; };
+		BFA000000000000000000010 /* icon-128.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-128.png"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4ECE39D7304DA1AF00B8B0A0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4ECE39E9304DA1AF00B8B0A0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4ECE39F5304DA1AF00B8B0A0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4ECE39FF304DA1AF00B8B0A0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4ECE39C6304DA1AD00B8B0A0 = {
+			isa = PBXGroup;
+			children = (
+				4ECE39CB304DA1AE00B8B0A0 /* Shared (App) */,
+				4ECE39D4304DA1AF00B8B0A0 /* Shared (Extension) */,
+				4ECE39DC304DA1AF00B8B0A0 /* iOS (App) */,
+				4ECE39ED304DA1AF00B8B0A0 /* macOS (App) */,
+				4ECE39FC304DA1AF00B8B0A0 /* iOS (Extension) */,
+				4ECE3A06304DA1AF00B8B0A0 /* macOS (Extension) */,
+				4ECE39DB304DA1AF00B8B0A0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4ECE39CB304DA1AE00B8B0A0 /* Shared (App) */ = {
+			isa = PBXGroup;
+			children = (
+				4ECE39D2304DA1AE00B8B0A0 /* ViewController.swift */,
+				4ECE39D3304DA1AF00B8B0A0 /* Assets.xcassets */,
+				4ECE39CC304DA1AE00B8B0A0 /* Resources */,
+			);
+			path = "Shared (App)";
+			sourceTree = "<group>";
+		};
+		4ECE39CC304DA1AE00B8B0A0 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4ECE39CD304DA1AE00B8B0A0 /* Main.html */,
+				4ECE39CF304DA1AE00B8B0A0 /* Icon.png */,
+				4ECE39D0304DA1AE00B8B0A0 /* Style.css */,
+				4ECE39D1304DA1AE00B8B0A0 /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		4ECE39D4304DA1AF00B8B0A0 /* Shared (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				4ECE3A26304DA1B000B8B0A0 /* Resources */,
+				4ECE39D5304DA1AF00B8B0A0 /* SafariWebExtensionHandler.swift */,
+			);
+			path = "Shared (Extension)";
+			sourceTree = "<group>";
+		};
+		4ECE39DB304DA1AF00B8B0A0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4ECE39DA304DA1AF00B8B0A0 /* BetterWApp.app */,
+				4ECE39EC304DA1AF00B8B0A0 /* BetterWApp.app */,
+				4ECE39F8304DA1AF00B8B0A0 /* BetterWApp Extension.appex */,
+				4ECE3A02304DA1AF00B8B0A0 /* BetterWApp Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4ECE39DC304DA1AF00B8B0A0 /* iOS (App) */ = {
+			isa = PBXGroup;
+			children = (
+				4ECE39DD304DA1AF00B8B0A0 /* AppDelegate.swift */,
+				4ECE39DF304DA1AF00B8B0A0 /* SceneDelegate.swift */,
+				4ECE39E1304DA1AF00B8B0A0 /* LaunchScreen.storyboard */,
+				4ECE39E4304DA1AF00B8B0A0 /* Main.storyboard */,
+				4ECE39E7304DA1AF00B8B0A0 /* Info.plist */,
+			);
+			path = "iOS (App)";
+			sourceTree = "<group>";
+		};
+		4ECE39ED304DA1AF00B8B0A0 /* macOS (App) */ = {
+			isa = PBXGroup;
+			children = (
+				4ECE39EE304DA1AF00B8B0A0 /* AppDelegate.swift */,
+				4ECE39F0304DA1AF00B8B0A0 /* Main.storyboard */,
+				4ECE39F3304DA1AF00B8B0A0 /* Info.plist */,
+			);
+			path = "macOS (App)";
+			sourceTree = "<group>";
+		};
+		4ECE39FC304DA1AF00B8B0A0 /* iOS (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				4ECE39FD304DA1AF00B8B0A0 /* Info.plist */,
+			);
+			path = "iOS (Extension)";
+			sourceTree = "<group>";
+		};
+		4ECE3A06304DA1AF00B8B0A0 /* macOS (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				4ECE3A07304DA1AF00B8B0A0 /* Info.plist */,
+			);
+			path = "macOS (Extension)";
+			sourceTree = "<group>";
+		};
+		4ECE3A26304DA1B000B8B0A0 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				BFA000000000000000000001 /* content.js */,
+				BFA000000000000000000002 /* receipt-bridge.js */,
+				BFA000000000000000000003 /* popup.js */,
+				BFA000000000000000000004 /* settings-page.js */,
+				BFA000000000000000000006 /* manifest.json */,
+				BFA000000000000000000008 /* styles.css */,
+				BFA000000000000000000009 /* popup.html */,
+				BFA00000000000000000000A /* popup.css */,
+				BFA00000000000000000000B /* settings.html */,
+				BFA00000000000000000000C /* settings-page.css */,
+				BFA000000000000000000010 /* icon-128.png */,
+				BFA00000000000000000000F /* icon-48.png */,
+				BFA00000000000000000000E /* icon-32.png */,
+				BFA00000000000000000000D /* icon-16.png */,
+			);
+			name = Resources;
+			path = ../dist;
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4ECE39D9304DA1AF00B8B0A0 /* BetterWApp (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4ECE3A1C304DA1AF00B8B0A0 /* Build configuration list for PBXNativeTarget "BetterWApp (iOS)" */;
+			buildPhases = (
+				4ECE39D6304DA1AF00B8B0A0 /* Sources */,
+				4ECE39D7304DA1AF00B8B0A0 /* Frameworks */,
+				4ECE39D8304DA1AF00B8B0A0 /* Resources */,
+				4ECE3A1B304DA1AF00B8B0A0 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4ECE39FB304DA1AF00B8B0A0 /* PBXTargetDependency */,
+			);
+			name = "BetterWApp (iOS)";
+			packageProductDependencies = (
+			);
+			productName = "BetterWApp (iOS)";
+			productReference = 4ECE39DA304DA1AF00B8B0A0 /* BetterWApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4ECE39EB304DA1AF00B8B0A0 /* BetterWApp (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4ECE3A23304DA1AF00B8B0A0 /* Build configuration list for PBXNativeTarget "BetterWApp (macOS)" */;
+			buildPhases = (
+				4ECE39E8304DA1AF00B8B0A0 /* Sources */,
+				4ECE39E9304DA1AF00B8B0A0 /* Frameworks */,
+				4ECE39EA304DA1AF00B8B0A0 /* Resources */,
+				4ECE3A22304DA1AF00B8B0A0 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4ECE3A05304DA1AF00B8B0A0 /* PBXTargetDependency */,
+			);
+			name = "BetterWApp (macOS)";
+			packageProductDependencies = (
+			);
+			productName = "BetterWApp (macOS)";
+			productReference = 4ECE39EC304DA1AF00B8B0A0 /* BetterWApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4ECE39F7304DA1AF00B8B0A0 /* BetterWApp Extension (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4ECE3A18304DA1AF00B8B0A0 /* Build configuration list for PBXNativeTarget "BetterWApp Extension (iOS)" */;
+			buildPhases = (
+				4ECE39F4304DA1AF00B8B0A0 /* Sources */,
+				4ECE39F5304DA1AF00B8B0A0 /* Frameworks */,
+				4ECE39F6304DA1AF00B8B0A0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "BetterWApp Extension (iOS)";
+			packageProductDependencies = (
+			);
+			productName = "BetterWApp Extension (iOS)";
+			productReference = 4ECE39F8304DA1AF00B8B0A0 /* BetterWApp Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		4ECE3A01304DA1AF00B8B0A0 /* BetterWApp Extension (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4ECE3A1F304DA1AF00B8B0A0 /* Build configuration list for PBXNativeTarget "BetterWApp Extension (macOS)" */;
+			buildPhases = (
+				4ECE39FE304DA1AF00B8B0A0 /* Sources */,
+				4ECE39FF304DA1AF00B8B0A0 /* Frameworks */,
+				4ECE3A00304DA1AF00B8B0A0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "BetterWApp Extension (macOS)";
+			packageProductDependencies = (
+			);
+			productName = "BetterWApp Extension (macOS)";
+			productReference = 4ECE3A02304DA1AF00B8B0A0 /* BetterWApp Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4ECE39C7304DA1AD00B8B0A0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					4ECE39D9304DA1AF00B8B0A0 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					4ECE39EB304DA1AF00B8B0A0 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					4ECE39F7304DA1AF00B8B0A0 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					4ECE3A01304DA1AF00B8B0A0 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = 4ECE39CA304DA1AD00B8B0A0 /* Build configuration list for PBXProject "BetterWApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4ECE39C6304DA1AD00B8B0A0;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4ECE39DB304DA1AF00B8B0A0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4ECE39D9304DA1AF00B8B0A0 /* BetterWApp (iOS) */,
+				4ECE39EB304DA1AF00B8B0A0 /* BetterWApp (macOS) */,
+				4ECE39F7304DA1AF00B8B0A0 /* BetterWApp Extension (iOS) */,
+				4ECE3A01304DA1AF00B8B0A0 /* BetterWApp Extension (macOS) */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4ECE39D8304DA1AF00B8B0A0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4ECE3A0A304DA1AF00B8B0A0 /* Icon.png in Resources */,
+				4ECE39E3304DA1AF00B8B0A0 /* LaunchScreen.storyboard in Resources */,
+				4ECE3A08304DA1AF00B8B0A0 /* Main.html in Resources */,
+				4ECE3A0E304DA1AF00B8B0A0 /* Script.js in Resources */,
+				4ECE3A12304DA1AF00B8B0A0 /* Assets.xcassets in Resources */,
+				4ECE39E6304DA1AF00B8B0A0 /* Main.storyboard in Resources */,
+				4ECE3A0C304DA1AF00B8B0A0 /* Style.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4ECE39EA304DA1AF00B8B0A0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4ECE3A0B304DA1AF00B8B0A0 /* Icon.png in Resources */,
+				4ECE3A0D304DA1AF00B8B0A0 /* Style.css in Resources */,
+				4ECE39F2304DA1AF00B8B0A0 /* Main.storyboard in Resources */,
+				4ECE3A0F304DA1AF00B8B0A0 /* Script.js in Resources */,
+				4ECE3A13304DA1AF00B8B0A0 /* Assets.xcassets in Resources */,
+				4ECE3A09304DA1AF00B8B0A0 /* Main.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4ECE39F6304DA1AF00B8B0A0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BFA100000000000000000001 /* content.js in Resources */,
+				BFA100000000000000000002 /* receipt-bridge.js in Resources */,
+				BFA100000000000000000003 /* popup.js in Resources */,
+				BFA100000000000000000004 /* settings-page.js in Resources */,
+				BFA100000000000000000006 /* manifest.json in Resources */,
+				BFA100000000000000000008 /* styles.css in Resources */,
+				BFA100000000000000000009 /* popup.html in Resources */,
+				BFA10000000000000000000A /* popup.css in Resources */,
+				BFA10000000000000000000B /* settings.html in Resources */,
+				BFA10000000000000000000C /* settings-page.css in Resources */,
+				BFA100000000000000000010 /* icon-128.png in Resources */,
+				BFA10000000000000000000F /* icon-48.png in Resources */,
+				BFA10000000000000000000E /* icon-32.png in Resources */,
+				BFA10000000000000000000D /* icon-16.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4ECE3A00304DA1AF00B8B0A0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BFA200000000000000000001 /* content.js in Resources */,
+				BFA200000000000000000002 /* receipt-bridge.js in Resources */,
+				BFA200000000000000000003 /* popup.js in Resources */,
+				BFA200000000000000000004 /* settings-page.js in Resources */,
+				BFA200000000000000000006 /* manifest.json in Resources */,
+				BFA200000000000000000008 /* styles.css in Resources */,
+				BFA200000000000000000009 /* popup.html in Resources */,
+				BFA20000000000000000000A /* popup.css in Resources */,
+				BFA20000000000000000000B /* settings.html in Resources */,
+				BFA20000000000000000000C /* settings-page.css in Resources */,
+				BFA200000000000000000010 /* icon-128.png in Resources */,
+				BFA20000000000000000000F /* icon-48.png in Resources */,
+				BFA20000000000000000000E /* icon-32.png in Resources */,
+				BFA20000000000000000000D /* icon-16.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4ECE39D6304DA1AF00B8B0A0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4ECE3A10304DA1AF00B8B0A0 /* ViewController.swift in Sources */,
+				4ECE39DE304DA1AF00B8B0A0 /* AppDelegate.swift in Sources */,
+				4ECE39E0304DA1AF00B8B0A0 /* SceneDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4ECE39E8304DA1AF00B8B0A0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4ECE3A11304DA1AF00B8B0A0 /* ViewController.swift in Sources */,
+				4ECE39EF304DA1AF00B8B0A0 /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4ECE39F4304DA1AF00B8B0A0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4ECE3A14304DA1AF00B8B0A0 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4ECE39FE304DA1AF00B8B0A0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4ECE3A15304DA1AF00B8B0A0 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4ECE39FB304DA1AF00B8B0A0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4ECE39F7304DA1AF00B8B0A0 /* BetterWApp Extension (iOS) */;
+			targetProxy = 4ECE39FA304DA1AF00B8B0A0 /* PBXContainerItemProxy */;
+		};
+		4ECE3A05304DA1AF00B8B0A0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4ECE3A01304DA1AF00B8B0A0 /* BetterWApp Extension (macOS) */;
+			targetProxy = 4ECE3A04304DA1AF00B8B0A0 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		4ECE39CD304DA1AE00B8B0A0 /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				4ECE39CE304DA1AE00B8B0A0 /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		4ECE39E1304DA1AF00B8B0A0 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				4ECE39E2304DA1AF00B8B0A0 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		4ECE39E4304DA1AF00B8B0A0 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				4ECE39E5304DA1AF00B8B0A0 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		4ECE39F0304DA1AF00B8B0A0 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				4ECE39F1304DA1AF00B8B0A0 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		4ECE3A16304DA1AF00B8B0A0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		4ECE3A17304DA1AF00B8B0A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		4ECE3A19304DA1AF00B8B0A0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "BetterWApp Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourCompany.BetterWApp.Extension;
+				PRODUCT_NAME = "BetterWApp Extension";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4ECE3A1A304DA1AF00B8B0A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "BetterWApp Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourCompany.BetterWApp.Extension;
+				PRODUCT_NAME = "BetterWApp Extension";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4ECE3A1D304DA1AF00B8B0A0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = BetterWApp;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourCompany.BetterWApp;
+				PRODUCT_NAME = BetterWApp;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4ECE3A1E304DA1AF00B8B0A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = BetterWApp;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourCompany.BetterWApp;
+				PRODUCT_NAME = BetterWApp;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4ECE3A20304DA1AF00B8B0A0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = X5N28WD649;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "BetterWApp Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.stroe.BetterWApp.Extension;
+				PRODUCT_NAME = "BetterWApp Extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4ECE3A21304DA1AF00B8B0A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = X5N28WD649;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "BetterWApp Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.stroe.BetterWApp.Extension;
+				PRODUCT_NAME = "BetterWApp Extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		4ECE3A24304DA1AF00B8B0A0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = X5N28WD649;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = BetterWApp;
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.stroe.BetterWApp;
+				PRODUCT_NAME = BetterWApp;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4ECE3A25304DA1AF00B8B0A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = X5N28WD649;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = BetterWApp;
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.stroe.BetterWApp;
+				PRODUCT_NAME = BetterWApp;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4ECE39CA304DA1AD00B8B0A0 /* Build configuration list for PBXProject "BetterWApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4ECE3A16304DA1AF00B8B0A0 /* Debug */,
+				4ECE3A17304DA1AF00B8B0A0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4ECE3A18304DA1AF00B8B0A0 /* Build configuration list for PBXNativeTarget "BetterWApp Extension (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4ECE3A19304DA1AF00B8B0A0 /* Debug */,
+				4ECE3A1A304DA1AF00B8B0A0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4ECE3A1C304DA1AF00B8B0A0 /* Build configuration list for PBXNativeTarget "BetterWApp (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4ECE3A1D304DA1AF00B8B0A0 /* Debug */,
+				4ECE3A1E304DA1AF00B8B0A0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4ECE3A1F304DA1AF00B8B0A0 /* Build configuration list for PBXNativeTarget "BetterWApp Extension (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4ECE3A20304DA1AF00B8B0A0 /* Debug */,
+				4ECE3A21304DA1AF00B8B0A0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4ECE3A23304DA1AF00B8B0A0 /* Build configuration list for PBXNativeTarget "BetterWApp (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4ECE3A24304DA1AF00B8B0A0 /* Debug */,
+				4ECE3A25304DA1AF00B8B0A0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4ECE39C7304DA1AD00B8B0A0 /* Project object */;
+}

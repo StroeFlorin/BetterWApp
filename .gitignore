@@ -1,0 +1,38 @@
+# Dependencies and generated extension bundles
+node_modules/
+/dist/
+
+# Test output and build caches
+coverage/
+.nyc_output/
+*.tsbuildinfo
+*.log
+
+# macOS and local editor settings
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Xcode build output and per-user state
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+*.xcarchive
+*.ipa
+*.dSYM/
+
+# Local environment values and signing credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+*.p12
+*.p8
+*.pfx
+*.key
+*.mobileprovision
+*.provisionprofile

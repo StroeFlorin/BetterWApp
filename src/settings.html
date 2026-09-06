@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BetterWApp settings</title>
+    <link rel="stylesheet" href="settings-page.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p>BetterWApp</p>
+        <h1>Settings</h1>
+        <span>Choose which BetterWApp features appear in WhatsApp Web.</span>
+      </header>
+      <section aria-labelledby="chat-heading">
+        <h2 id="chat-heading">Chat enhancements</h2>
+        <label class="setting" for="sidebar-resize">
+          <span>
+            <strong>Resizable chat sidebar</strong>
+            <small>Drag the divider to resize your chat list.</small>
+          </span>
+          <span class="switch">
+            <input id="sidebar-resize" type="checkbox" disabled />
+            <span class="slider" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="setting" for="read-receipts">
+          <span>
+            <strong>Group read receipts</strong>
+            <small>Show who read each group message you sent.</small>
+          </span>
+          <span class="switch">
+            <input id="read-receipts" type="checkbox" disabled />
+            <span class="slider" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="setting" for="quick-reply">
+          <span>
+            <strong>Quick reply</strong>
+            <small>Reply to any message directly from its hover actions.</small>
+          </span>
+          <span class="switch">
+            <input id="quick-reply" type="checkbox" disabled />
+            <span class="slider" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="setting" for="quick-thumbs-up">
+          <span>
+            <strong>Quick thumbs-up</strong>
+            <small>React with 👍 directly from a message's hover actions.</small>
+          </span>
+          <span class="switch">
+            <input id="quick-thumbs-up" type="checkbox" disabled />
+            <span class="slider" aria-hidden="true"></span>
+          </span>
+        </label>
+      </section>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <script src="settings-page.js"></script>
+  </body>
+</html>

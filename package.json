@@ -1,0 +1,19 @@
+{
+  "name": "betterwapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple improvements for a better WhatsApp Web experience.",
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.327",
+    "esbuild": "^0.25.6",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

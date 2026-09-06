@@ -1,0 +1,154 @@
+:root {
+  color: #111b21;
+  background: #f0f2f5;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+main {
+  width: min(680px, calc(100% - 40px));
+  margin: 64px auto;
+}
+
+header {
+  margin-bottom: 28px;
+}
+
+header p {
+  margin: 0 0 4px;
+  color: #008069;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+header span {
+  display: block;
+  margin-top: 8px;
+  color: #667781;
+}
+
+section {
+  overflow: hidden;
+  border: 1px solid #d8dfe3;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(11, 20, 26, 0.06);
+}
+
+section + section {
+  margin-top: 20px;
+}
+
+h2 {
+  margin: 0;
+  padding: 18px 22px;
+  border-bottom: 1px solid #e9edef;
+  font-size: 16px;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 20px 22px;
+  cursor: pointer;
+}
+
+.setting + .setting {
+  border-top: 1px solid #e9edef;
+}
+
+.setting strong,
+.setting small {
+  display: block;
+}
+
+.setting small {
+  margin-top: 3px;
+  color: #667781;
+}
+
+.switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 24px;
+}
+
+.switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #8696a0;
+  transition: background 150ms ease;
+}
+
+.slider::before {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(11, 20, 26, 0.3);
+  content: "";
+  transition: transform 150ms ease;
+}
+
+input:checked + .slider {
+  background: #00a884;
+}
+
+input:checked + .slider::before {
+  transform: translateX(18px);
+}
+
+input:focus-visible + .slider {
+  outline: 3px solid rgba(0, 168, 132, 0.35);
+  outline-offset: 2px;
+}
+
+input:disabled + .slider {
+  opacity: 0.55;
+}
+
+#status {
+  min-height: 24px;
+  margin: 12px 4px 0;
+  color: #667781;
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  main {
+    width: calc(100% - 24px);
+    margin: 28px auto;
+  }
+
+  .setting {
+    gap: 20px;
+  }
+}
