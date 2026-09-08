@@ -22,6 +22,7 @@ it("starts the enabled chat enhancements", () => {
   initialize();
   expect(receipts).toHaveBeenCalledWith(document.body);
   expect(actions).toHaveBeenCalledWith(document.body, {
+    quickEditEnabled: true,
     quickReplyEnabled: true,
     quickThumbsUpEnabled: true
   });
@@ -30,6 +31,7 @@ it("starts the enabled chat enhancements", () => {
 it("does not start disabled enhancements", () => {
   initialize(document.body, {
     readReceiptsEnabled: false,
+    quickEditEnabled: false,
     quickReplyEnabled: false,
     quickThumbsUpEnabled: false
   });

@@ -4,7 +4,7 @@ BetterWApp is a browser extension for Safari and Google Chrome that adds simple 
 
 ## Features
 
-- Quick 👍 reactions and replies on message hover.
+- Quick 👍 reactions, replies, and editing of sent messages on hover.
 - Reader avatars on your group messages.
 - Resizable chat sidebar.
 - Individual feature toggles and a master on/off switch.

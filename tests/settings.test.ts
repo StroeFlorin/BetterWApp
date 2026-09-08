@@ -1,4 +1,6 @@
 import {
+  getQuickEditEnabled,
+  setQuickEditEnabled,
   getExtensionEnabled,
   getQuickReplyEnabled,
   getQuickThumbsUpEnabled,
@@ -139,5 +141,27 @@ describe("sidebar width setting", () => {
   it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY])("does not persist an invalid width: %s", async (width) => {
     await expect(setSidebarWidth(width)).rejects.toThrow(RangeError);
     expect(set).not.toHaveBeenCalled();
+  });
+});
+
+describe("quick edit setting", () => {
+  it("defaults to enabled and reads a saved disabled preference", async () => {
+    get.mockResolvedValue({});
+    await expect(getQuickEditEnabled()).resolves.toBe(true);
+    get.mockResolvedValue({ quickEditEnabled: false });
+    await expect(getQuickEditEnabled()).resolves.toBe(false);
+  });
+
+  it("defaults to enabled when storage is unavailable", async () => {
+    get.mockRejectedValue(new Error("Storage unavailable"));
+    await expect(getQuickEditEnabled()).resolves.toBe(true);
+  });
+
+  it("persists changes and propagates save failures", async () => {
+    set.mockResolvedValue(undefined);
+    await setQuickEditEnabled(false);
+    expect(set).toHaveBeenCalledWith({ quickEditEnabled: false });
+    set.mockRejectedValue(new Error("Storage unavailable"));
+    await expect(setQuickEditEnabled(true)).rejects.toThrow("Storage unavailable");
   });
 });

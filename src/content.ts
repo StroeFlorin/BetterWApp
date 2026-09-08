@@ -3,6 +3,7 @@ import { initializeReadReceipts } from "./read-receipts";
 
 export type ExtensionFeatures = {
   readReceiptsEnabled: boolean;
+  quickEditEnabled: boolean;
   quickReplyEnabled: boolean;
   quickThumbsUpEnabled: boolean;
 };
@@ -11,13 +12,15 @@ export function initialize(
   root: HTMLElement = document.body,
   features: ExtensionFeatures = {
     readReceiptsEnabled: true,
+    quickEditEnabled: true,
     quickReplyEnabled: true,
     quickThumbsUpEnabled: true
   }
 ): void {
   if (features.readReceiptsEnabled) initializeReadReceipts(root);
-  if (features.quickReplyEnabled || features.quickThumbsUpEnabled) {
+  if (features.quickReplyEnabled || features.quickThumbsUpEnabled || features.quickEditEnabled) {
     initializeMessageActions(root, {
+      quickEditEnabled: features.quickEditEnabled,
       quickReplyEnabled: features.quickReplyEnabled,
       quickThumbsUpEnabled: features.quickThumbsUpEnabled
     });

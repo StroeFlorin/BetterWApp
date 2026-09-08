@@ -1,9 +1,11 @@
 import { reloadWhatsAppTabs, savedStatus } from "./extension-ui";
 import {
+  getQuickEditEnabled,
   getQuickReplyEnabled,
   getQuickThumbsUpEnabled,
   getReadReceiptsEnabled,
   getSidebarResizeEnabled,
+  setQuickEditEnabled,
   setQuickReplyEnabled,
   setQuickThumbsUpEnabled,
   setReadReceiptsEnabled,
@@ -11,6 +13,7 @@ import {
 } from "./settings";
 
 const readReceiptsToggle = document.querySelector<HTMLInputElement>("#read-receipts");
+const quickEditToggle = document.querySelector<HTMLInputElement>("#quick-edit");
 const quickReplyToggle = document.querySelector<HTMLInputElement>("#quick-reply");
 const quickThumbsUpToggle = document.querySelector<HTMLInputElement>("#quick-thumbs-up");
 const sidebarResizeToggle = document.querySelector<HTMLInputElement>("#sidebar-resize");
@@ -19,6 +22,7 @@ const status = document.querySelector<HTMLParagraphElement>("#status");
 async function initialize(): Promise<void> {
   if (
     !readReceiptsToggle
+    || !quickEditToggle
     || !quickReplyToggle
     || !quickThumbsUpToggle
     || !sidebarResizeToggle
@@ -27,16 +31,19 @@ async function initialize(): Promise<void> {
 
   [
     readReceiptsToggle.checked,
+    quickEditToggle.checked,
     quickReplyToggle.checked,
     quickThumbsUpToggle.checked,
     sidebarResizeToggle.checked
   ] = await Promise.all([
     getReadReceiptsEnabled(),
+    getQuickEditEnabled(),
     getQuickReplyEnabled(),
     getQuickThumbsUpEnabled(),
     getSidebarResizeEnabled()
   ]);
   readReceiptsToggle.disabled = false;
+  quickEditToggle.disabled = false;
   quickReplyToggle.disabled = false;
   quickThumbsUpToggle.disabled = false;
   sidebarResizeToggle.disabled = false;
@@ -62,6 +69,7 @@ async function initialize(): Promise<void> {
   };
 
   readReceiptsToggle.addEventListener("change", () => void save(readReceiptsToggle, setReadReceiptsEnabled));
+  quickEditToggle.addEventListener("change", () => void save(quickEditToggle, setQuickEditEnabled));
   quickReplyToggle.addEventListener("change", () => void save(quickReplyToggle, setQuickReplyEnabled));
   quickThumbsUpToggle.addEventListener("change", () => void save(quickThumbsUpToggle, setQuickThumbsUpEnabled));
   sidebarResizeToggle.addEventListener("change", () => void save(sidebarResizeToggle, setSidebarResizeEnabled));

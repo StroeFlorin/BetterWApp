@@ -16,6 +16,7 @@ let reactionRequestSequence = 0;
 const pendingThumbsUpMessages = new WeakMap<HTMLElement, number>();
 
 export type MessageActionFeatures = {
+  quickEditEnabled: boolean;
   quickReplyEnabled: boolean;
   quickThumbsUpEnabled: boolean;
 };
@@ -38,9 +39,9 @@ function nativeOptionsControl(message: HTMLElement): HTMLElement | null {
   return null;
 }
 
-function exactReplyMenuItem(): HTMLElement | null {
+function exactMenuItem(label: string): HTMLElement | null {
   return [...document.querySelectorAll<HTMLElement>("[role='menuitem']")]
-    .find((item) => isVisible(item) && (item.innerText || item.textContent || "").replace(/\s+/g, " ").trim() === "Reply")
+    .find((item) => isVisible(item) && (item.innerText || item.textContent || "").replace(/\s+/g, " ").trim() === label)
     ?? null;
 }
 
@@ -91,11 +92,57 @@ export async function activateNativeReply(message: HTMLElement): Promise<boolean
   if (!options) return false;
 
   options.click();
-  const reply = await waitForNativeControl(exactReplyMenuItem);
+  const reply = await waitForNativeControl(() => exactMenuItem("Reply"));
   if (!reply) return false;
 
   reply.click();
   focusComposer();
+  return true;
+}
+
+function showEditUnavailable(): void {
+  document.querySelector("[data-betterwapp-edit-error]")?.remove();
+  const host = document.createElement("div");
+  host.setAttribute("data-betterwapp-edit-error", "");
+  host.style.cssText = "position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:2147483647;width:max-content;max-width:calc(100vw - 32px);pointer-events:none;";
+  const shadow = host.attachShadow({ mode: "open" });
+  const style = document.createElement("style");
+  style.textContent = `
+    div {
+      box-sizing: border-box;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: #322f2f;
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+      font: 14px/1.5 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+  `;
+  const alert = document.createElement("div");
+  alert.setAttribute("role", "alert");
+  shadow.append(style, alert);
+  document.body.append(host);
+  alert.textContent = "Edit is unavailable for this message.";
+  window.setTimeout(() => host.remove(), 5_000);
+}
+
+export async function activateNativeEdit(message: HTMLElement): Promise<boolean> {
+  const options = nativeOptionsControl(message);
+  if (!options) {
+    showEditUnavailable();
+    return false;
+  }
+
+  options.click();
+  const edit = await waitForNativeControl(() => exactMenuItem("Edit"));
+  if (!edit) {
+    showEditUnavailable();
+    return false;
+  }
+
+  document.querySelector("[data-betterwapp-edit-error]")?.remove();
+  edit.click();
   return true;
 }
 
@@ -143,8 +190,12 @@ function setThumbsUpHidden(host: HTMLElement, hidden: boolean): void {
   const button = host.shadowRoot?.querySelector<HTMLButtonElement>("[data-action='thumbs-up']");
   if (!button) return;
   button.hidden = hidden;
+  updateActionsWidth(host);
+}
+
+function updateActionsWidth(host: HTMLElement): void {
   const visibleButtons = host.shadowRoot?.querySelectorAll<HTMLButtonElement>("button:not([hidden])").length ?? 0;
-  host.style.width = visibleButtons > 1 ? "58px" : visibleButtons === 1 ? "26px" : "0px";
+  host.style.width = `${Math.max(0, visibleButtons * 26 + (visibleButtons - 1) * 6)}px`;
 }
 
 function hasRenderedThumbsUp(message: HTMLElement): boolean {
@@ -268,6 +319,22 @@ function createReplyButton(message: HTMLElement): HTMLButtonElement {
   return button;
 }
 
+function createEditButton(message: HTMLElement): HTMLButtonElement {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.action = "edit";
+  button.title = "Edit";
+  button.setAttribute("aria-label", "Quick edit");
+  button.innerHTML = `
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25ZM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z"/>
+    </svg>
+  `;
+  isolateButtonEvents(button);
+  button.addEventListener("click", () => runWhileEnabled(button, () => activateNativeEdit(message)));
+  return button;
+}
+
 function createMessageActions(
   message: HTMLElement,
   reaction: HTMLElement,
@@ -279,7 +346,6 @@ function createMessageActions(
   host.style.top = "0";
   host.style.zIndex = "2";
   host.style.display = "block";
-  host.style.width = features.quickReplyEnabled && features.quickThumbsUpEnabled ? "58px" : "26px";
   host.style.height = "26px";
 
   const shadow = host.attachShadow({ mode: "open" });
@@ -320,19 +386,22 @@ function createMessageActions(
   actions.className = "actions";
   if (features.quickThumbsUpEnabled) actions.append(createThumbsUpButton(message, reaction));
   if (features.quickReplyEnabled) actions.append(createReplyButton(message));
+  if (features.quickEditEnabled && isOutgoingMessage(message, reaction)) actions.append(createEditButton(message));
   shadow.append(style, actions);
+  updateActionsWidth(host);
   return host;
 }
 
 export function mountMessageActions(
   reaction: HTMLElement,
-  features: MessageActionFeatures = { quickReplyEnabled: true, quickThumbsUpEnabled: true }
+  features: MessageActionFeatures = { quickReplyEnabled: true, quickThumbsUpEnabled: true, quickEditEnabled: true }
 ): HTMLElement | null {
-  if (!features.quickReplyEnabled && !features.quickThumbsUpEnabled) return null;
+  if (!features.quickReplyEnabled && !features.quickThumbsUpEnabled && !features.quickEditEnabled) return null;
 
   const message = reaction.closest<HTMLElement>("[data-id]");
   const parent = reaction.parentElement;
   if (!message || !parent) return null;
+  if (!features.quickReplyEnabled && !features.quickThumbsUpEnabled && !isOutgoingMessage(message, reaction)) return null;
 
   const existing = message.querySelector<HTMLElement>(`[${MESSAGE_ACTIONS_HOST_ATTRIBUTE}]`);
   if (existing) {
@@ -374,7 +443,7 @@ function removeOrphanedMessageActions(parent: Element): void {
 
 export function scanMessageActions(
   root: ParentNode,
-  features: MessageActionFeatures = { quickReplyEnabled: true, quickThumbsUpEnabled: true }
+  features: MessageActionFeatures = { quickReplyEnabled: true, quickThumbsUpEnabled: true, quickEditEnabled: true }
 ): void {
   if (root instanceof HTMLElement && root.matches(REACTION_SELECTOR)) mountMessageActions(root, features);
   root.querySelectorAll<HTMLElement>(REACTION_SELECTOR).forEach((reaction) => mountMessageActions(reaction, features));
@@ -382,7 +451,7 @@ export function scanMessageActions(
 
 export function initializeMessageActions(
   root: HTMLElement = document.body,
-  features: MessageActionFeatures = { quickReplyEnabled: true, quickThumbsUpEnabled: true }
+  features: MessageActionFeatures = { quickReplyEnabled: true, quickThumbsUpEnabled: true, quickEditEnabled: true }
 ): MutationObserver {
   scanMessageActions(root, features);
   const observer = new MutationObserver((mutations) => {

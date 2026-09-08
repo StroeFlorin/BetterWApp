@@ -1,4 +1,5 @@
 import {
+  activateNativeEdit,
   activateNativeReply,
   activateNativeThumbsUp,
   initializeMessageActions,
@@ -14,9 +15,9 @@ import {
 
 type Rect = { left: number; top?: number; width: number; height: number };
 
-const BOTH_ACTIONS = { quickReplyEnabled: true, quickThumbsUpEnabled: true };
-const REPLY_ONLY = { quickReplyEnabled: true, quickThumbsUpEnabled: false };
-const THUMBS_UP_ONLY = { quickReplyEnabled: false, quickThumbsUpEnabled: true };
+const BOTH_ACTIONS = { quickEditEnabled: false, quickReplyEnabled: true, quickThumbsUpEnabled: true };
+const REPLY_ONLY = { quickEditEnabled: false, quickReplyEnabled: true, quickThumbsUpEnabled: false };
+const THUMBS_UP_ONLY = { quickEditEnabled: false, quickReplyEnabled: false, quickThumbsUpEnabled: true };
 
 function setRect(element: Element, { left, top = 0, width, height }: Rect): void {
   Object.defineProperty(element, "getBoundingClientRect", {
@@ -164,6 +165,7 @@ describe("message hover actions", () => {
       button.getAttribute("aria-label")
     ))).toEqual(["Quick thumbs up"]);
     expect(mountMessageActions(disabledFixture.reaction, {
+      quickEditEnabled: false,
       quickReplyEnabled: false,
       quickThumbsUpEnabled: false
     })).toBeNull();
@@ -453,5 +455,97 @@ describe("native quick reply action", () => {
 
     await expect(result).resolves.toBe(false);
     expect(replyPrivately.isConnected).toBe(true);
+  });
+});
+
+describe("quick edit", () => {
+  const EDIT_ONLY = { quickReplyEnabled: false, quickThumbsUpEnabled: false, quickEditEnabled: true };
+
+  it("adds edit after reply only on outgoing messages and sizes three actions", () => {
+    const incoming = messageFixture("incoming");
+    const outgoing = messageFixture("outgoing");
+    document.body.append(incoming.row, outgoing.row);
+    const incomingHost = mountMessageActions(incoming.reaction)!;
+    const outgoingHost = mountMessageActions(outgoing.reaction)!;
+    expect(actionButtons(incomingHost).map(button => button.dataset.action)).toEqual(["thumbs-up", "reply"]);
+    expect(actionButtons(outgoingHost).map(button => button.dataset.action)).toEqual(["thumbs-up", "reply", "edit"]);
+    expect(outgoingHost.style.width).toBe("90px");
+    addThumbsUpBubble(outgoing.row, true);
+    mountMessageActions(outgoing.reaction);
+    expect(outgoingHost.style.width).toBe("58px");
+    expect(actionButtons(outgoingHost)[0].hidden).toBe(true);
+  });
+
+  it("supports edit alone without mounting an empty incoming toolbar", () => {
+    const incoming = messageFixture("incoming");
+    const outgoing = messageFixture("outgoing");
+    document.body.append(incoming.row, outgoing.row);
+    expect(mountMessageActions(incoming.reaction, EDIT_ONLY)).toBeNull();
+    const host = mountMessageActions(outgoing.reaction, EDIT_ONLY)!;
+    expect(actionButtons(host).map(button => button.getAttribute("aria-label"))).toEqual(["Quick edit"]);
+    expect(host.style.width).toBe("26px");
+  });
+
+  it("selects only exact visible Edit after delayed rendering and blocks repeat clicks", async () => {
+    const fixture = messageFixture("outgoing");
+    document.body.append(fixture.row);
+    const optionsClick = vi.fn();
+    fixture.options.addEventListener("click", optionsClick);
+    const host = mountMessageActions(fixture.reaction, EDIT_ONLY)!;
+    const button = actionButtons(host)[0];
+    const pointer = vi.fn();
+    fixture.row.addEventListener("pointerdown", pointer);
+    button.dispatchEvent(new Event("pointerdown", { bubbles: true, composed: true }));
+    button.click();
+    button.click();
+    expect(pointer).not.toHaveBeenCalled();
+    expect(optionsClick).toHaveBeenCalledOnce();
+    expect(button.disabled).toBe(true);
+    const other = makeVisibleMenuItem("Edit something else");
+    const hidden = makeVisibleMenuItem("Edit");
+    setRect(hidden, { left: 0, width: 0, height: 0 });
+    const edit = makeVisibleMenuItem("  Edit  ");
+    const otherClick = vi.fn();
+    const editClick = vi.fn();
+    other.addEventListener("click", otherClick);
+    hidden.addEventListener("click", otherClick);
+    edit.addEventListener("click", editClick);
+    document.body.append(other, hidden, edit);
+    await vi.waitFor(() => expect(button.disabled).toBe(false));
+    expect(editClick).toHaveBeenCalledOnce();
+    expect(otherClick).not.toHaveBeenCalled();
+    expect(document.querySelector("[data-betterwapp-edit-error]")).toBeNull();
+  });
+
+  it("fails safely without native options", async () => {
+    const fixture = messageFixture("outgoing");
+    document.body.append(fixture.row);
+    fixture.options.remove();
+    await expect(activateNativeEdit(fixture.row)).resolves.toBe(false);
+    expect(document.querySelector("[data-betterwapp-edit-error]")?.shadowRoot?.querySelector("[role='alert']")?.textContent)
+      .toBe("Edit is unavailable for this message.");
+  });
+
+  it("leaves the menu open and re-enables the button when Edit is unavailable", async () => {
+    vi.useFakeTimers();
+    const fixture = messageFixture("outgoing");
+    const reply = makeVisibleMenuItem("Reply");
+    const replyClick = vi.fn();
+    reply.addEventListener("click", replyClick);
+    fixture.options.addEventListener("click", () => document.body.append(reply));
+    document.body.append(fixture.row);
+    const button = actionButtons(mountMessageActions(fixture.reaction, EDIT_ONLY)!)[0];
+    button.click();
+    await vi.advanceTimersByTimeAsync(901);
+    expect(reply.isConnected).toBe(true);
+    expect(replyClick).not.toHaveBeenCalled();
+    expect(button.disabled).toBe(false);
+    expect(document.querySelector("[data-betterwapp-edit-error]")?.shadowRoot?.querySelector("[role='alert']")?.textContent)
+      .toBe("Edit is unavailable for this message.");
+    button.click();
+    await vi.advanceTimersByTimeAsync(901);
+    expect(document.querySelectorAll("[data-betterwapp-edit-error]")).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(document.querySelector("[data-betterwapp-edit-error]")).toBeNull();
   });
 });

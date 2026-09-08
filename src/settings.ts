@@ -1,5 +1,6 @@
 export const EXTENSION_ENABLED_KEY = "extensionEnabled";
 export const READ_RECEIPTS_ENABLED_KEY = "readReceiptsEnabled";
+export const QUICK_EDIT_ENABLED_KEY = "quickEditEnabled";
 export const QUICK_REPLY_ENABLED_KEY = "quickReplyEnabled";
 export const QUICK_THUMBS_UP_ENABLED_KEY = "quickThumbsUpEnabled";
 export const SIDEBAR_RESIZE_ENABLED_KEY = "sidebarResizeEnabled";
@@ -83,4 +84,17 @@ export async function getSidebarWidth(): Promise<number | null> {
 export async function setSidebarWidth(width: number): Promise<void> {
   if (!Number.isFinite(width) || width <= 0) throw new RangeError("Sidebar width must be a positive number");
   await chrome.storage.local.set({ [SIDEBAR_WIDTH_KEY]: Math.round(width) });
+}
+
+export async function getQuickEditEnabled(): Promise<boolean> {
+  try {
+    const result = await chrome.storage.local.get(QUICK_EDIT_ENABLED_KEY);
+    return result[QUICK_EDIT_ENABLED_KEY] !== false;
+  } catch {
+    return true;
+  }
+}
+
+export async function setQuickEditEnabled(enabled: boolean): Promise<void> {
+  await chrome.storage.local.set({ [QUICK_EDIT_ENABLED_KEY]: enabled });
 }

@@ -2,6 +2,7 @@ import { initialize } from "./content";
 import { initializeSidebarResizer } from "./sidebar-resizer";
 import {
   getExtensionEnabled,
+  getQuickEditEnabled,
   getQuickReplyEnabled,
   getQuickThumbsUpEnabled,
   getReadReceiptsEnabled,
@@ -14,6 +15,7 @@ async function start(): Promise<void> {
   const [
     extensionEnabled,
     readReceiptsEnabled,
+    quickEditEnabled,
     quickReplyEnabled,
     quickThumbsUpEnabled,
     sidebarResizeEnabled,
@@ -21,6 +23,7 @@ async function start(): Promise<void> {
   ] = await Promise.all([
     getExtensionEnabled(),
     getReadReceiptsEnabled(),
+    getQuickEditEnabled(),
     getQuickReplyEnabled(),
     getQuickThumbsUpEnabled(),
     getSidebarResizeEnabled(),
@@ -30,12 +33,14 @@ async function start(): Promise<void> {
 
   const features = {
     readReceiptsEnabled,
+    quickEditEnabled,
     quickReplyEnabled,
     quickThumbsUpEnabled
   };
   const initializeEnabledFeatures = (root: HTMLElement): void => {
     if (
       readReceiptsEnabled
+      || quickEditEnabled
       || quickReplyEnabled
       || quickThumbsUpEnabled
     ) {
