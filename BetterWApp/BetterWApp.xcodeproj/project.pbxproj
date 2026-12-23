@@ -32,7 +32,11 @@
 		BFA100000000000000000001 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000001 /* content.js */; };
 		BFA200000000000000000001 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000001 /* content.js */; };
 		BFA100000000000000000002 /* receipt-bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000002 /* receipt-bridge.js */; };
+		BFA100000000000000000005 /* tiktok-player.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000005 /* tiktok-player.js */; };
+		BFA100000000000000000007 /* tiktok-metadata.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000007 /* tiktok-metadata.js */; };
 		BFA200000000000000000002 /* receipt-bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000002 /* receipt-bridge.js */; };
+		BFA200000000000000000005 /* tiktok-player.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000005 /* tiktok-player.js */; };
+		BFA200000000000000000007 /* tiktok-metadata.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000007 /* tiktok-metadata.js */; };
 		BFA100000000000000000003 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000003 /* popup.js */; };
 		BFA200000000000000000003 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000003 /* popup.js */; };
 		BFA100000000000000000004 /* settings-page.js in Resources */ = {isa = PBXBuildFile; fileRef = BFA000000000000000000004 /* settings-page.js */; };
@@ -125,6 +129,8 @@
 		4ECE3A07304DA1AF00B8B0A0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		BFA000000000000000000001 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = text; path = "content.js"; sourceTree = "<group>"; };
 		BFA000000000000000000002 /* receipt-bridge.js */ = {isa = PBXFileReference; lastKnownFileType = text; path = "receipt-bridge.js"; sourceTree = "<group>"; };
+		BFA000000000000000000005 /* tiktok-player.js */ = {isa = PBXFileReference; lastKnownFileType = text; path = "tiktok-player.js"; sourceTree = "<group>"; };
+		BFA000000000000000000007 /* tiktok-metadata.js */ = {isa = PBXFileReference; lastKnownFileType = text; path = "tiktok-metadata.js"; sourceTree = "<group>"; };
 		BFA000000000000000000003 /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = text; path = "popup.js"; sourceTree = "<group>"; };
 		BFA000000000000000000004 /* settings-page.js */ = {isa = PBXFileReference; lastKnownFileType = text; path = "settings-page.js"; sourceTree = "<group>"; };
 		BFA000000000000000000006 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text; path = "manifest.json"; sourceTree = "<group>"; };
@@ -268,6 +274,8 @@
 			children = (
 				BFA000000000000000000001 /* content.js */,
 				BFA000000000000000000002 /* receipt-bridge.js */,
+				BFA000000000000000000005 /* tiktok-player.js */,
+				BFA000000000000000000007 /* tiktok-metadata.js */,
 				BFA000000000000000000003 /* popup.js */,
 				BFA000000000000000000004 /* settings-page.js */,
 				BFA000000000000000000006 /* manifest.json */,
@@ -448,6 +456,8 @@
 			files = (
 				BFA100000000000000000001 /* content.js in Resources */,
 				BFA100000000000000000002 /* receipt-bridge.js in Resources */,
+				BFA100000000000000000005 /* tiktok-player.js in Resources */,
+				BFA100000000000000000007 /* tiktok-metadata.js in Resources */,
 				BFA100000000000000000003 /* popup.js in Resources */,
 				BFA100000000000000000004 /* settings-page.js in Resources */,
 				BFA100000000000000000006 /* manifest.json in Resources */,
@@ -469,6 +479,8 @@
 			files = (
 				BFA200000000000000000001 /* content.js in Resources */,
 				BFA200000000000000000002 /* receipt-bridge.js in Resources */,
+				BFA200000000000000000005 /* tiktok-player.js in Resources */,
+				BFA200000000000000000007 /* tiktok-metadata.js in Resources */,
 				BFA200000000000000000003 /* popup.js in Resources */,
 				BFA200000000000000000004 /* settings-page.js in Resources */,
 				BFA200000000000000000006 /* manifest.json in Resources */,

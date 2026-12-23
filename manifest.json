@@ -7,8 +7,12 @@
     "storage"
   ],
   "host_permissions": [
-    "https://web.whatsapp.com/*"
+    "https://web.whatsapp.com/*",
+    "https://www.tiktok.com/*"
   ],
+  "background": {
+    "service_worker": "tiktok-metadata.js"
+  },
   "action": {
     "default_icon": {
       "16": "icon-16.png",
@@ -27,6 +31,16 @@
     "open_in_tab": true
   },
   "content_scripts": [
+    {
+      "matches": [
+        "https://www.tiktok.com/player/v1/"
+      ],
+      "js": [
+        "tiktok-player.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
     {
       "matches": [
         "https://web.whatsapp.com/*"

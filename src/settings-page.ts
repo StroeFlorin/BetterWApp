@@ -5,11 +5,13 @@ import {
   getQuickThumbsUpEnabled,
   getReadReceiptsEnabled,
   getSidebarResizeEnabled,
+  getTikTokPlayerEnabled,
   setQuickEditEnabled,
   setQuickReplyEnabled,
   setQuickThumbsUpEnabled,
   setReadReceiptsEnabled,
-  setSidebarResizeEnabled
+  setSidebarResizeEnabled,
+  setTikTokPlayerEnabled
 } from "./settings";
 
 const readReceiptsToggle = document.querySelector<HTMLInputElement>("#read-receipts");
@@ -17,6 +19,7 @@ const quickEditToggle = document.querySelector<HTMLInputElement>("#quick-edit");
 const quickReplyToggle = document.querySelector<HTMLInputElement>("#quick-reply");
 const quickThumbsUpToggle = document.querySelector<HTMLInputElement>("#quick-thumbs-up");
 const sidebarResizeToggle = document.querySelector<HTMLInputElement>("#sidebar-resize");
+const tiktokPlayerToggle = document.querySelector<HTMLInputElement>("#tiktok-player");
 const status = document.querySelector<HTMLParagraphElement>("#status");
 
 async function initialize(): Promise<void> {
@@ -26,6 +29,7 @@ async function initialize(): Promise<void> {
     || !quickReplyToggle
     || !quickThumbsUpToggle
     || !sidebarResizeToggle
+    || !tiktokPlayerToggle
     || !status
   ) return;
 
@@ -34,19 +38,22 @@ async function initialize(): Promise<void> {
     quickEditToggle.checked,
     quickReplyToggle.checked,
     quickThumbsUpToggle.checked,
-    sidebarResizeToggle.checked
+    sidebarResizeToggle.checked,
+    tiktokPlayerToggle.checked
   ] = await Promise.all([
     getReadReceiptsEnabled(),
     getQuickEditEnabled(),
     getQuickReplyEnabled(),
     getQuickThumbsUpEnabled(),
-    getSidebarResizeEnabled()
+    getSidebarResizeEnabled(),
+    getTikTokPlayerEnabled()
   ]);
   readReceiptsToggle.disabled = false;
   quickEditToggle.disabled = false;
   quickReplyToggle.disabled = false;
   quickThumbsUpToggle.disabled = false;
   sidebarResizeToggle.disabled = false;
+  tiktokPlayerToggle.disabled = false;
 
   const save = async (toggle: HTMLInputElement, persist: (enabled: boolean) => Promise<void>) => {
     toggle.disabled = true;
@@ -73,6 +80,7 @@ async function initialize(): Promise<void> {
   quickReplyToggle.addEventListener("change", () => void save(quickReplyToggle, setQuickReplyEnabled));
   quickThumbsUpToggle.addEventListener("change", () => void save(quickThumbsUpToggle, setQuickThumbsUpEnabled));
   sidebarResizeToggle.addEventListener("change", () => void save(sidebarResizeToggle, setSidebarResizeEnabled));
+  tiktokPlayerToggle.addEventListener("change", () => void save(tiktokPlayerToggle, setTikTokPlayerEnabled));
 }
 
 void initialize();

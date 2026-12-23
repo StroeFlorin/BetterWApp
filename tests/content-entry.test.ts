@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   getReadReceiptsEnabled: vi.fn(),
   getSidebarResizeEnabled: vi.fn(),
   getSidebarWidth: vi.fn(),
+  getTikTokPlayerEnabled: vi.fn(),
   initialize: vi.fn(),
   initializeSidebarResizer: vi.fn(),
   setSidebarWidth: vi.fn()
@@ -21,6 +22,7 @@ vi.mock("../src/settings", () => ({
   getReadReceiptsEnabled: mocks.getReadReceiptsEnabled,
   getSidebarResizeEnabled: mocks.getSidebarResizeEnabled,
   getSidebarWidth: mocks.getSidebarWidth,
+  getTikTokPlayerEnabled: mocks.getTikTokPlayerEnabled,
   setSidebarWidth: mocks.setSidebarWidth
 }));
 
@@ -34,6 +36,7 @@ beforeEach(() => {
   mocks.getQuickThumbsUpEnabled.mockResolvedValue(false);
   mocks.getSidebarResizeEnabled.mockResolvedValue(true);
   mocks.getSidebarWidth.mockResolvedValue(360);
+  mocks.getTikTokPlayerEnabled.mockResolvedValue(false);
   mocks.setSidebarWidth.mockResolvedValue(undefined);
   mocks.initializeSidebarResizer.mockReturnValue({ disconnect: vi.fn() });
 });
@@ -48,7 +51,8 @@ it("starts quick reply when every other enhancement is disabled", async () => {
     readReceiptsEnabled: false,
     quickEditEnabled: false,
     quickReplyEnabled: true,
-    quickThumbsUpEnabled: false
+    quickThumbsUpEnabled: false,
+    tiktokPlayerEnabled: false
   });
   expect(mocks.initializeSidebarResizer).not.toHaveBeenCalled();
 });
@@ -63,7 +67,8 @@ it("starts quick thumbs-up when every other enhancement is disabled", async () =
     readReceiptsEnabled: false,
     quickEditEnabled: false,
     quickReplyEnabled: false,
-    quickThumbsUpEnabled: true
+    quickThumbsUpEnabled: true,
+    tiktokPlayerEnabled: false
   });
   expect(mocks.initializeSidebarResizer).not.toHaveBeenCalled();
 });
@@ -81,6 +86,7 @@ it("starts sidebar resizing when every other enhancement is disabled", async () 
 
 it("does not start any feature when the master switch is disabled", async () => {
   mocks.getExtensionEnabled.mockResolvedValue(false);
+  mocks.getTikTokPlayerEnabled.mockResolvedValue(true);
   mocks.getQuickEditEnabled.mockResolvedValue(true);
   await import("../src/content-entry");
 
@@ -97,6 +103,21 @@ it("starts quick edit independently", async () => {
     readReceiptsEnabled: false,
     quickReplyEnabled: false,
     quickThumbsUpEnabled: false,
-    quickEditEnabled: true
+    quickEditEnabled: true,
+    tiktokPlayerEnabled: false
   }));
+});
+
+it("starts the TikTok player independently", async () => {
+  mocks.getTikTokPlayerEnabled.mockResolvedValue(true);
+  mocks.getSidebarResizeEnabled.mockResolvedValue(false);
+  await import("../src/content-entry");
+  await vi.waitFor(() => expect(mocks.initialize).toHaveBeenCalledWith(document.body, {
+    readReceiptsEnabled: false,
+    quickReplyEnabled: false,
+    quickThumbsUpEnabled: false,
+    quickEditEnabled: false,
+    tiktokPlayerEnabled: true
+  }));
+  expect(mocks.initializeSidebarResizer).not.toHaveBeenCalled();
 });

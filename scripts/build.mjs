@@ -6,6 +6,8 @@ await mkdir("dist", { recursive: true });
 await build({
   entryPoints: {
     content: "src/content-entry.ts",
+    "tiktok-player": "src/tiktok-player.ts",
+    "tiktok-metadata": "src/tiktok-metadata.ts",
     "receipt-bridge": "src/receipt-bridge.ts",
     popup: "src/popup.ts",
     "settings-page": "src/settings-page.ts"

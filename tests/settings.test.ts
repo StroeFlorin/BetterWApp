@@ -7,12 +7,14 @@ import {
   getReadReceiptsEnabled,
   getSidebarResizeEnabled,
   getSidebarWidth,
+  getTikTokPlayerEnabled,
   setExtensionEnabled,
   setQuickReplyEnabled,
   setQuickThumbsUpEnabled,
   setReadReceiptsEnabled,
   setSidebarResizeEnabled,
-  setSidebarWidth
+  setSidebarWidth,
+  setTikTokPlayerEnabled
 } from "../src/settings";
 
 const get = vi.fn();
@@ -110,6 +112,20 @@ describe("sidebar resize setting", () => {
     set.mockResolvedValue(undefined);
     await setSidebarResizeEnabled(false);
     expect(set).toHaveBeenCalledWith({ sidebarResizeEnabled: false });
+  });
+});
+
+describe("TikTok player setting", () => {
+  it("defaults to enabled and honors a saved disabled preference", async () => {
+    get.mockResolvedValue({});
+    await expect(getTikTokPlayerEnabled()).resolves.toBe(true);
+    get.mockResolvedValue({ tiktokPlayerEnabled: false });
+    await expect(getTikTokPlayerEnabled()).resolves.toBe(false);
+  });
+
+  it("persists the setting independently", async () => {
+    await setTikTokPlayerEnabled(false);
+    expect(set).toHaveBeenCalledWith({ tiktokPlayerEnabled: false });
   });
 });
 

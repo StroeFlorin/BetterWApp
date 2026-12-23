@@ -2,25 +2,30 @@ import type { MockInstance } from "vitest";
 import { initialize } from "../src/content";
 import * as messageActions from "../src/message-actions";
 import * as readReceipts from "../src/read-receipts";
+import * as tiktok from "../src/tiktok-previews";
 
 let actions: MockInstance<typeof messageActions.initializeMessageActions>;
 let receipts: MockInstance<typeof readReceipts.initializeReadReceipts>;
+let previews: MockInstance<typeof tiktok.initializeTikTokPreviews>;
 
 beforeEach(() => {
   document.body.replaceChildren();
   actions = vi.spyOn(messageActions, "initializeMessageActions");
   receipts = vi.spyOn(readReceipts, "initializeReadReceipts");
+  previews = vi.spyOn(tiktok, "initializeTikTokPreviews");
 });
 
 afterEach(() => {
   actions.mock.results.forEach((result) => result.value?.disconnect());
   receipts.mock.results.forEach((result) => result.value?.stop());
+  previews.mock.results.forEach((result) => result.value?.stop());
   document.body.replaceChildren();
 });
 
 it("starts the enabled chat enhancements", () => {
   initialize();
   expect(receipts).toHaveBeenCalledWith(document.body);
+  expect(previews).toHaveBeenCalledWith(document.body);
   expect(actions).toHaveBeenCalledWith(document.body, {
     quickEditEnabled: true,
     quickReplyEnabled: true,
@@ -33,9 +38,11 @@ it("does not start disabled enhancements", () => {
     readReceiptsEnabled: false,
     quickEditEnabled: false,
     quickReplyEnabled: false,
-    quickThumbsUpEnabled: false
+    quickThumbsUpEnabled: false,
+    tiktokPlayerEnabled: false
   });
   expect(receipts).not.toHaveBeenCalled();
+  expect(previews).not.toHaveBeenCalled();
   expect(actions).not.toHaveBeenCalled();
 });
 

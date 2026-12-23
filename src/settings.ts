@@ -5,6 +5,7 @@ export const QUICK_REPLY_ENABLED_KEY = "quickReplyEnabled";
 export const QUICK_THUMBS_UP_ENABLED_KEY = "quickThumbsUpEnabled";
 export const SIDEBAR_RESIZE_ENABLED_KEY = "sidebarResizeEnabled";
 export const SIDEBAR_WIDTH_KEY = "sidebarWidth";
+export const TIKTOK_PLAYER_ENABLED_KEY = "tiktokPlayerEnabled";
 
 export async function getExtensionEnabled(): Promise<boolean> {
   try {
@@ -97,4 +98,17 @@ export async function getQuickEditEnabled(): Promise<boolean> {
 
 export async function setQuickEditEnabled(enabled: boolean): Promise<void> {
   await chrome.storage.local.set({ [QUICK_EDIT_ENABLED_KEY]: enabled });
+}
+
+export async function getTikTokPlayerEnabled(): Promise<boolean> {
+  try {
+    const result = await chrome.storage.local.get(TIKTOK_PLAYER_ENABLED_KEY);
+    return result[TIKTOK_PLAYER_ENABLED_KEY] !== false;
+  } catch {
+    return true;
+  }
+}
+
+export async function setTikTokPlayerEnabled(enabled: boolean): Promise<void> {
+  await chrome.storage.local.set({ [TIKTOK_PLAYER_ENABLED_KEY]: enabled });
 }

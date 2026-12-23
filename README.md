@@ -7,7 +7,10 @@ BetterWApp is a browser extension for Safari and Google Chrome that adds simple 
 - Quick 👍 reactions, replies, and editing of sent messages on hover.
 - Reader avatars on your group messages.
 - Resizable chat sidebar.
+- Inline TikTok previews with channel names, captions and high-resolution covers. Click **Play in chat** to watch a public video without signing in.
 - Individual feature toggles and a master on/off switch.
+
+The **Inline TikTok player** is on by default. When a preview becomes visible, BetterWApp requests the public post details and cover from TikTok without cookies. It sends only the video ID or short link, with tracking parameters removed. The video loads when you press Play. If a cover is unavailable, the WhatsApp thumbnail stays in place.
 
 ## Install
 

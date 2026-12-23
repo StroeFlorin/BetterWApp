@@ -8,6 +8,7 @@ import {
   getReadReceiptsEnabled,
   getSidebarResizeEnabled,
   getSidebarWidth,
+  getTikTokPlayerEnabled,
   setSidebarWidth
 } from "./settings";
 
@@ -19,7 +20,8 @@ async function start(): Promise<void> {
     quickReplyEnabled,
     quickThumbsUpEnabled,
     sidebarResizeEnabled,
-    sidebarWidth
+    sidebarWidth,
+    tiktokPlayerEnabled
   ] = await Promise.all([
     getExtensionEnabled(),
     getReadReceiptsEnabled(),
@@ -27,7 +29,8 @@ async function start(): Promise<void> {
     getQuickReplyEnabled(),
     getQuickThumbsUpEnabled(),
     getSidebarResizeEnabled(),
-    getSidebarWidth()
+    getSidebarWidth(),
+    getTikTokPlayerEnabled()
   ]);
   if (!extensionEnabled) return;
 
@@ -35,15 +38,11 @@ async function start(): Promise<void> {
     readReceiptsEnabled,
     quickEditEnabled,
     quickReplyEnabled,
-    quickThumbsUpEnabled
+    quickThumbsUpEnabled,
+    tiktokPlayerEnabled
   };
   const initializeEnabledFeatures = (root: HTMLElement): void => {
-    if (
-      readReceiptsEnabled
-      || quickEditEnabled
-      || quickReplyEnabled
-      || quickThumbsUpEnabled
-    ) {
+    if (Object.values(features).some(Boolean)) {
       initialize(root, features);
     }
     if (sidebarResizeEnabled) {

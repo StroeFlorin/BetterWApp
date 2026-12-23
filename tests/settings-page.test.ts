@@ -24,7 +24,7 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-it("shows and initializes only the five chat settings", async () => {
+it("shows and initializes the chat settings", async () => {
   get.mockResolvedValue({ quickReplyEnabled: false });
   await import("../src/settings-page");
   await vi.waitFor(() => expect(document.querySelectorAll("input:disabled")).toHaveLength(0));
@@ -34,7 +34,8 @@ it("shows and initializes only the five chat settings", async () => {
     ["read-receipts", true],
     ["quick-reply", false],
     ["quick-edit", true],
-    ["quick-thumbs-up", true]
+    ["quick-thumbs-up", true],
+    ["tiktok-player", true]
   ]);
   expect(document.querySelectorAll("section")).toHaveLength(1);
 });
@@ -44,7 +45,8 @@ it.each([
   ["read-receipts", "readReceiptsEnabled"],
   ["quick-reply", "quickReplyEnabled"],
   ["quick-edit", "quickEditEnabled"],
-  ["quick-thumbs-up", "quickThumbsUpEnabled"]
+  ["quick-thumbs-up", "quickThumbsUpEnabled"],
+  ["tiktok-player", "tiktokPlayerEnabled"]
 ])("saves %s and reloads WhatsApp", async (id, key) => {
   await import("../src/settings-page");
   const input = document.querySelector<HTMLInputElement>(`#${id}`)!;

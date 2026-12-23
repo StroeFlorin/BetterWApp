@@ -2,20 +2,23 @@
 
 ## Purpose
 
-Keep BetterWApp focused on four WhatsApp Web chat enhancements:
+BetterWApp adds these features to WhatsApp Web.
 
 - Resizable chat sidebar with a saved local width.
 - Group read receipts with reader avatars and read times.
 - Quick reply using WhatsApp's native quoted-message action.
 - Quick thumbs-up using WhatsApp's native reaction picker.
+- Quick editing of sent messages.
+- Inline playback for public TikTok videos, with channel names, captions and covers.
 
-WhatsApp retains control of link previews and link navigation.
+WhatsApp retains control of link navigation and other link previews.
 
 ## Implementation
 
 - Use TypeScript, Manifest V3, and esbuild.
-- Run content scripts only on `https://web.whatsapp.com/*`.
-- Keep the master enable switch in the extension popup and four feature toggles in Settings.
+- Run chat features on WhatsApp Web and the TikTok player script only in BetterWApp's embedded player.
+- Load preview details without cookies when visible and request video playback only on a user click.
+- Keep the master enable switch in the extension popup and individual feature toggles in Settings.
 - Store feature and sidebar width preferences locally.
 - Use the in-page bridge for group read receipts and the current user's reaction state.
 - Keep reader data in memory, querying only visible outgoing group messages.
@@ -23,9 +26,10 @@ WhatsApp retains control of link previews and link navigation.
 
 ## Project Structure
 
-- `manifest.json`: extension metadata, local storage permission, WhatsApp access, and content scripts.
+- `manifest.json` declares storage, WhatsApp and TikTok access, the preview worker and content scripts.
 - `src/content-entry.ts`: load preferences and start enabled features.
-- `src/content.ts`: initialize message actions and group read receipts.
+- `src/content.ts` initializes message actions, group read receipts and TikTok previews.
+- `src/tiktok-*.ts` handles link validation, public post details, thumbnail replacement and playback.
 - `src/sidebar-resizer.ts`: sidebar divider, keyboard controls, and width persistence.
 - `src/message-actions.ts`: native quick reply and thumbs-up shortcuts.
 - `src/read-receipts.ts`: reader avatars, read-time list, and visible-message updates.
@@ -38,9 +42,9 @@ WhatsApp retains control of link previews and link navigation.
 
 ## Acceptance Criteria
 
-- Each of the four chat enhancements can be enabled independently.
+- Each chat enhancement can be enabled independently.
 - The master switch disables all enhancements after the tab reloads.
-- Existing and newly rendered native link previews retain their markup and click behavior.
+- Other link previews and the original TikTok links retain their markup and click behavior.
 - Quick reply never types or sends a response; quick thumbs-up uses the native picker.
 - Sidebar width persists across reloads and supports keyboard adjustment.
 - Group receipts refresh only for visible messages and pause while the tab is hidden.
