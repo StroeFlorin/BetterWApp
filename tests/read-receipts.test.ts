@@ -82,14 +82,14 @@ describe("read receipt rendering", () => {
     const footer = message.querySelector<HTMLElement>("[data-betterwapp-readers-footer]");
     const meta = message.querySelector<HTMLElement>("[data-betterwapp-readers-meta]");
     const reservation = message.querySelector<HTMLElement>("[data-betterwapp-readers-reservation]");
-    const content = message.querySelector<HTMLElement>("[data-betterwapp-readers-content]");
+    const content = message.querySelector<HTMLElement>(".native-content");
     expect(footer?.style.getPropertyValue("float")).toBe("none");
     expect(footer?.style.getPropertyValue("justify-content")).toBe("flex-end");
     expect(footer?.style.getPropertyValue("height")).toBe("22px");
-    expect(footer?.style.getPropertyValue("transform")).toBe("translateX(18px)");
+    expect(footer?.style.transform).toBe("none");
     expect(meta?.style.getPropertyValue("min-height")).toBe("21px");
     expect(reservation?.style.getPropertyValue("display")).toBe("none");
-    expect(content?.style.getPropertyValue("padding-right")).toBe("26px");
+    expect(content?.style.paddingRight).toBe("8px");
 
     renderReadReceipts(message, []);
     expect(footer?.hasAttribute("data-betterwapp-readers-footer")).toBe(false);
@@ -99,26 +99,83 @@ describe("read receipt rendering", () => {
     expect(content?.getAttribute("style")).toBe("padding-right: 8px");
   });
 
-  it("keeps an absolutely positioned photo footer inside the message bubble", () => {
+  it.each(["Text", '<img alt="Photo" width="58" height="58">'])(
+    "preserves the native insets of a quoted reply with %s",
+    (preview) => {
+      const message = document.createElement("div");
+      message.innerHTML = `
+        <div class="native-content" style="padding: 3px 8px">
+          <div role="button" aria-label="Quoted message" style="margin-inline: -5px">${preview}</div>
+          <span>Reply</span>
+          <div class="native-footer"><div data-testid="msg-meta"><span>16:09</span><span>✓✓</span></div></div>
+        </div>
+      `;
+      document.body.append(message);
+      const content = message.querySelector<HTMLElement>(".native-content")!;
+      const quote = content.querySelector<HTMLElement>("[role='button']")!;
+      const originalQuote = quote.outerHTML;
+      const footer = content.querySelector<HTMLElement>(".native-footer")!;
+
+      for (const count of [1, 5]) {
+        renderReadReceipts(message, readers(count));
+        expect(content.style.paddingRight).toBe(content.style.paddingLeft);
+        expect(quote.outerHTML).toBe(originalQuote);
+        expect(footer.style.justifyContent).toBe("flex-end");
+        expect(footer.style.transform).toBe("none");
+      }
+    }
+  );
+
+  it("keeps the sticker's standalone timestamp badge clear of the following message", () => {
+    const message = document.createElement("div");
+    message.innerHTML = `
+      <button aria-label="Sticker"></button>
+      <div class="sticker-badge" style="padding: 3px 8px; width: fit-content">
+        <div data-testid="msg-meta"><span>23:55</span><span>✓✓</span></div>
+      </div>
+    `;
+    document.body.append(message);
+    const badge = message.querySelector<HTMLElement>(".sticker-badge")!;
+    const nativeStyle = badge.getAttribute("style");
+    const original = message.innerHTML;
+
+    for (const count of [3, 5]) {
+      const host = renderReadReceipts(message, readers(count));
+      expect(badge.contains(host)).toBe(true);
+      expect(badge.getAttribute("style")).toBe(nativeStyle);
+    }
+
+    renderReadReceipts(message, []);
+    expect(message.innerHTML).toBe(original);
+  });
+
+  it("keeps the reader row below the photo across updates without widening the bubble", () => {
     const message = document.createElement("div");
     message.dataset.id = "3EB0CAF2F148A0E14F3E52";
     message.innerHTML = `
-      <div class="native-content">
-        <span aria-hidden="true"><span>17:36</span></span>
-        <div class="native-footer" style="position: absolute; right: 7px">
+      <div class="native-content" style="padding: 3px">
+        <button aria-label="Open picture"><img width="312" height="83"></button>
+        <div class="native-footer" style="position: absolute; right: 7px; bottom: 4px">
           <div data-testid="msg-meta"><span data-betterwapp-time-fixture>17:36</span><span>✓✓</span></div>
         </div>
       </div>
     `;
     document.body.append(message);
 
-    renderReadReceipts(message, readers(2));
-
-    const footer = message.querySelector<HTMLElement>("[data-betterwapp-readers-footer]");
-    expect(footer?.style.getPropertyValue("transform")).toBe("translateX(7px)");
+    const content = message.querySelector<HTMLElement>(".native-content")!;
+    const footer = message.querySelector<HTMLElement>(".native-footer")!;
+    const original = message.innerHTML;
+    for (const count of [2, 5]) {
+      renderReadReceipts(message, readers(count));
+      expect(footer.style.position).toBe("static");
+      expect(footer.style.justifyContent).toBe("flex-end");
+      expect(footer.style.transform).toBe("none");
+      expect(content.style.paddingRight).toBe("3px");
+      expect(footer.querySelectorAll("[data-betterwapp-readers]")).toHaveLength(1);
+    }
 
     renderReadReceipts(message, []);
-    expect(footer?.getAttribute("style")).toBe("position: absolute; right: 7px");
+    expect(message.innerHTML).toBe(original);
   });
 
   it("places three avatars and an overflow count immediately before the time", () => {

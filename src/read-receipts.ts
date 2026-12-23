@@ -14,7 +14,6 @@ const RECEIPT_HOST_ATTRIBUTE = "data-betterwapp-readers";
 const RECEIPT_FOOTER_ATTRIBUTE = "data-betterwapp-readers-footer";
 const RECEIPT_META_ATTRIBUTE = "data-betterwapp-readers-meta";
 const RECEIPT_RESERVATION_ATTRIBUTE = "data-betterwapp-readers-reservation";
-const RECEIPT_CONTENT_ATTRIBUTE = "data-betterwapp-readers-content";
 const POLL_INTERVAL_MS = 30_000;
 const REQUEST_TIMEOUT_MS = 15_000;
 const TIME_SELECTORS = [
@@ -271,7 +270,6 @@ export function removeReadReceipts(message: Element): void {
   restoreInlineStyle(message.querySelector<HTMLElement>(`[${RECEIPT_FOOTER_ATTRIBUTE}]`), RECEIPT_FOOTER_ATTRIBUTE);
   restoreInlineStyle(message.querySelector<HTMLElement>(`[${RECEIPT_META_ATTRIBUTE}]`), RECEIPT_META_ATTRIBUTE);
   restoreInlineStyle(message.querySelector<HTMLElement>(`[${RECEIPT_RESERVATION_ATTRIBUTE}]`), RECEIPT_RESERVATION_ATTRIBUTE);
-  restoreInlineStyle(message.querySelector<HTMLElement>(`[${RECEIPT_CONTENT_ATTRIBUTE}]`), RECEIPT_CONTENT_ATTRIBUTE);
 }
 
 function preserveInlineStyle(element: HTMLElement, attribute: string): void {
@@ -286,33 +284,39 @@ function restoreInlineStyle(element: HTMLElement | null, attribute: string): voi
   element.removeAttribute(attribute);
 }
 
-function applyFooterLayout(message: Element, host: HTMLElement): void {
-  const meta = host.closest<HTMLElement>("[data-testid='msg-meta']");
-  if (!meta) return;
-  const footer = meta.parentElement;
-  if (!footer) return;
-  const nativeFooterStyle = getComputedStyle(footer);
-  const nativeRight = Number.parseFloat(nativeFooterStyle.right);
-  const horizontalOffset = nativeFooterStyle.position === "absolute" && Number.isFinite(nativeRight)
-    ? Math.max(0, nativeRight)
-    : 18;
+function styleFooter(footer: HTMLElement): void {
+  // Check WhatsApp's positioning only once, before moving media overlays into flow.
+  if (footer.hasAttribute(RECEIPT_FOOTER_ATTRIBUTE)) return;
+  const nativeStyle = getComputedStyle(footer);
+  const isOverlay = nativeStyle.position === "absolute";
+  // Stickers already have a separate, padded timestamp badge. Keep its native
+  // width and spacing instead of pulling the next message up with a negative margin.
+  if (!isOverlay && Number.parseFloat(nativeStyle.paddingBottom) > 0) return;
+
   preserveInlineStyle(footer, RECEIPT_FOOTER_ATTRIBUTE);
   footer.style.setProperty("float", "none", "important");
   footer.style.setProperty("clear", "both", "important");
   footer.style.setProperty("display", "flex", "important");
   footer.style.setProperty("align-items", "center", "important");
   footer.style.setProperty("justify-content", "flex-end", "important");
-  footer.style.setProperty("width", "100%", "important");
   footer.style.setProperty("height", "22px", "important");
-  footer.style.setProperty("margin", "3px 0 -3px", "important");
-  footer.style.setProperty("transform", `translateX(${horizontalOffset}px)`, "important");
+  footer.style.setProperty("transform", "none", "important");
 
-  const content = footer.parentElement;
-  if (content && !content.hasAttribute(RECEIPT_CONTENT_ATTRIBUTE)) {
-    const nativePadding = Number.parseFloat(getComputedStyle(content).paddingRight) || 0;
-    preserveInlineStyle(content, RECEIPT_CONTENT_ATTRIBUTE);
-    content.style.setProperty("padding-right", `${nativePadding + 18}px`, "important");
+  if (isOverlay) {
+    footer.style.setProperty("position", "static", "important");
+    footer.style.setProperty("width", "auto", "important");
+    footer.style.setProperty("margin", "3px 5px 1px", "important");
+    return;
   }
+
+  footer.style.setProperty("width", "100%", "important");
+  footer.style.setProperty("margin", "3px 0 -3px", "important");
+}
+
+function applyFooterLayout(message: Element, host: HTMLElement): void {
+  const meta = host.closest<HTMLElement>("[data-testid='msg-meta']");
+  if (!meta?.parentElement) return;
+  styleFooter(meta.parentElement);
 
   preserveInlineStyle(meta, RECEIPT_META_ATTRIBUTE);
   meta.style.setProperty("min-height", "21px", "important");
